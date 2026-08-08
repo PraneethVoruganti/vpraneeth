@@ -426,6 +426,18 @@ body {
 
 .inset-text em { font-style: italic; color: var(--gold); }
 
+.audience-line {
+  font-family: var(--font-body);
+  font-size: 13px;
+  line-height: 1.6;
+  color: var(--text-secondary);
+  text-align: center;
+  max-width: 480px;
+  margin: 22px auto 0;
+  padding-top: 18px;
+  border-top: 1px solid rgba(255, 255, 255, 0.06);
+}
+
 /* ---------- ARTIFACTS ---------- */
 
 .section-heading {
@@ -435,6 +447,57 @@ body {
   color: var(--text-primary);
   text-align: center;
   margin: 0 0 40px;
+}
+
+.artifact-index {
+  display: grid;
+  grid-template-columns: repeat(5, 1fr);
+  gap: 12px;
+  max-width: 720px;
+  margin: 0 auto 30px;
+}
+
+.artifact-index-card {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+  text-align: left;
+  background: var(--bg);
+  border: none;
+  border-radius: 16px;
+  padding: 16px 14px;
+  box-shadow: var(--raised-sm);
+  cursor: pointer;
+  transition: box-shadow 0.25s ease, transform 0.15s ease;
+  -webkit-appearance: none;
+  appearance: none;
+}
+
+.artifact-index-card:hover { box-shadow: var(--inset-sm); }
+.artifact-index-card:active { transform: scale(0.97); }
+
+.artifact-index-card.active { box-shadow: var(--inset-sm); }
+.artifact-index-card.active .index-title { color: var(--gold); }
+
+.index-num {
+  font-family: var(--font-label);
+  font-size: 10px;
+  letter-spacing: 1.5px;
+  color: var(--gold);
+}
+
+.index-title {
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 13px;
+  color: var(--text-primary);
+  line-height: 1.3;
+}
+
+.index-desc {
+  font-size: 11px;
+  line-height: 1.45;
+  color: var(--text-secondary);
 }
 
 .artifact-tabs {
@@ -595,4 +658,5 @@ body {
   .kpi-row { grid-template-columns: 1fr; gap: 10px; }
   .module-grid { grid-template-columns: 1fr; }
   .live-frame iframe { min-height: 420px !important; }
+  .artifact-index { grid-template-columns: repeat(2, 1fr); }
 }

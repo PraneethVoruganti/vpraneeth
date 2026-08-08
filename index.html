@@ -91,17 +91,48 @@
         explain what it means to someone who has to make a call based on it, and fewer still
         will say plainly when the honest answer is <em>not yet confirmed</em>. That is the gap I work in.
       </p>
+      <p class="audience-line">Built for hiring managers and AI/ML leaders evaluating whether I can be trusted
+        to turn ambiguous data into decisions worth acting on, not just build a model that scores well in a notebook.</p>
     </div>
   </section>
 
   <section id="artifacts" class="reveal">
     <h2 class="section-heading">Artifacts</h2>
 
+    <div class="artifact-index">
+      <button class="artifact-index-card active" data-tab="1" type="button">
+        <span class="index-num">01</span>
+        <span class="index-title">Retail Anomaly Explainer</span>
+        <span class="index-desc">Live AI chatbot that translates anomaly signals into plain language</span>
+      </button>
+      <button class="artifact-index-card" data-tab="2" type="button">
+        <span class="index-num">02</span>
+        <span class="index-title">ML vs. Deep Learning Suitability</span>
+        <span class="index-desc">Model-selection reasoning across two contrasting real-world systems</span>
+      </button>
+      <button class="artifact-index-card" data-tab="3" type="button">
+        <span class="index-num">03</span>
+        <span class="index-title">Communicating for Learning</span>
+        <span class="index-desc">Rebuilding a jargon-heavy AI explanation with instructional-design technique</span>
+      </button>
+      <button class="artifact-index-card" data-tab="4" type="button">
+        <span class="index-num">04</span>
+        <span class="index-title">Navigating Human Bias</span>
+        <span class="index-desc">A retail-specific leadership value statement on bias in ML systems</span>
+      </button>
+      <button class="artifact-index-card" data-tab="5" type="button">
+        <span class="index-num">05</span>
+        <span class="index-title">Amazon's Biased AI Recruiting Tool</span>
+        <span class="index-desc">A case study in algorithmic bias, transparency, and the limits of patch fixes</span>
+      </button>
+    </div>
+
     <div class="artifact-tabs">
       <button class="artifact-tab active" data-tab="1" type="button">Artifact 01</button>
       <button class="artifact-tab" data-tab="2" type="button">Artifact 02</button>
       <button class="artifact-tab" data-tab="3" type="button">Artifact 03</button>
       <button class="artifact-tab" data-tab="4" type="button">Artifact 04</button>
+      <button class="artifact-tab" data-tab="5" type="button">Artifact 05</button>
     </div>
 
     <article class="panel raised artifact" data-panel="1">
@@ -138,6 +169,15 @@
         scenarios: after all five passed cleanly, I added a sixth adversarial test that directly pressured
         the bot to abandon its core rule, and separately caught a real implementation gap where a planned
         disclaimer silently failed to appear, fixing it by moving the instruction into the system prompt itself.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Challenges &amp; how solved</span>
+        <p>The real risk wasn't building the bot, it was trusting a clean first pass. Two problems surfaced late:
+        a planned disclaimer silently failed to render even though it appeared to be in the system prompt, and
+        passing all five planned tests didn't prove the core rule would hold under real pressure. Fixed the
+        disclaimer by moving the instruction to where the model reliably honored it, and fixed the deeper problem
+        by designing a sixth, adversarial test built specifically to try to break the rule rather than confirm it.</p>
       </div>
 
       <div class="module-grid">
@@ -289,6 +329,16 @@
       </div>
 
       <div class="tile">
+        <span class="tile-label">Challenges &amp; how solved</span>
+        <p>The harder part wasn't picking two contrasting cases, it was resisting the pull to state the
+        ML-versus-DL boundary as a clean, universal rule. Early framing leaned too hard on "structured data
+        means ML," which breaks down under scrutiny. Solved it by naming the actual mechanism, whether decisive
+        signals are already condensed and nameable, and then deliberately looking for where that mechanism
+        weakens inside the same bot-detection pipeline used to support it, instead of only citing evidence
+        that confirmed the rule.</p>
+      </div>
+
+      <div class="tile">
         <span class="tile-label">Tools and technologies used</span>
         <p>Technical research and source verification, comparative/structured technical writing, APA citation.</p>
       </div>
@@ -353,6 +403,15 @@
         unusable explanation of neural networks. Diagnosed exactly which lesson principles it violated, then
         rewrote the prompt to explicitly require chunking, progressive disclosure, and one throughline analogy.
         Compared the two outputs directly and named which technique did which work.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Challenges &amp; how solved</span>
+        <p>The risk in this exercise was producing a first explanation that was bad in an exaggerated,
+        unconvincing way, which would have made the comparison meaningless. Solved it by prompting Claude with
+        no constraints so the flawed baseline was a realistic default rather than a strawman, then diagnosing
+        exactly which lesson principles it violated before rewriting, instead of jumping straight to a
+        polished version.</p>
       </div>
 
       <div class="module-grid">
@@ -455,6 +514,15 @@
         selection, labeling, algorithm design, testing and evaluation, and interpretation of results.</p>
       </div>
 
+      <div class="tile">
+        <span class="tile-label">Challenges &amp; how solved</span>
+        <p>The risk was writing something that read like a generic corporate values statement instead of
+        something grounded in an actual analytics pipeline. Solved it by mapping each strategy to a specific
+        point in that pipeline, baseline audits, rotating labelers, a frontline override channel, and by
+        leaving the testing-and-evaluation gap visible on purpose rather than checking every box just to
+        look complete.</p>
+      </div>
+
       <div class="module-grid">
         <div class="module">
           <span class="module-header"><span class="dot"></span>Bias sources addressed</span>
@@ -516,6 +584,120 @@
         <p class="disclosure">Claude (Anthropic, 2026) was used to help structure this value statement and refine
         the strategies into retail-specific language, based on my own professional context and experience in
         retail data analytics.</p>
+      </div>
+
+    </article>
+
+    <article class="panel raised artifact" data-panel="5" hidden>
+
+      <h3 class="artifact-title">Amazon's Biased AI Recruiting Tool</h3>
+      <p class="artifact-subtitle">A case study in algorithmic bias, transparency, and the limits of patch fixes</p>
+
+      <div class="tile">
+        <span class="tile-label">Introduction</span>
+        <p>Written for the graduate AI/ML Fundamentals course's incidents-and-ethics assignment, this case study
+        examines Amazon's 2014–2017 experimental AI recruiting tool, one of the most widely cited examples of a
+        machine learning system learning discrimination directly from historical data rather than an explicit rule.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Description</span>
+        <p>Amazon trained a resume-scoring model on ten years of historical hiring data. Because most past hires
+        were men, the model learned that male candidates were preferable: it penalized resumes containing
+        "women's" (as in "women's chess club"), downgraded graduates of two all-women's colleges, and favored
+        male-coded verbs like "executed" and "captured." Amazon neutralized the specific terms it caught, but
+        lost confidence the system wasn't discriminating in other, undetected ways, and scrapped it entirely
+        (Dastin, 2018).</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Objective</span>
+        <p>To move past a surface-level "the AI was biased" framing and separate three distinct ethical issues
+        layered inside a single incident: bias encoded directly into training data, a lack of transparency to
+        the people being evaluated, and the gap between patching known bias and actually achieving fairness.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Process</span>
+        <p>Selected the case for being one of the clearest documented examples of bias learned entirely from
+        data rather than written rules. Worked through the incident as three separate issues rather than one,
+        tracing an explicit before/after in my own thinking for each, for instance, initially treating the bias
+        as a data-cleaning problem before recognizing the resumes were themselves a historical record of biased
+        hiring. Closed each issue with a concrete, actionable fix rather than only naming what went wrong.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Challenges &amp; how solved</span>
+        <p>The real difficulty wasn't finding the incident, it was resisting the pull to treat "the AI was
+        biased" as a single, already-understood problem. My first pass conflated the bias itself with the
+        secrecy around it, and treated Amazon's word-level patch as evidence the issue was basically solved.
+        Solved it by forcing myself to name why each issue was distinct before writing its solution, which is
+        what surfaced the transparency issue and the patch-versus-fairness gap as separate points instead of
+        restating the same headline three times.</p>
+      </div>
+
+      <div class="module-grid">
+        <div class="module">
+          <span class="module-header"><span class="dot"></span>Issues analyzed</span>
+          <div class="toggle-row">
+            <span class="toggle-label">Historical bias in training data</span>
+            <span class="toggle on"><span class="toggle-knob"></span></span>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Lack of transparency to applicants</span>
+            <span class="toggle on"><span class="toggle-knob"></span></span>
+          </div>
+          <div class="toggle-row">
+            <span class="toggle-label">Patching known bias ≠ fairness</span>
+            <span class="toggle on"><span class="toggle-knob"></span></span>
+          </div>
+        </div>
+
+        <div class="module">
+          <span class="module-header"><span class="dot"></span>Outcome</span>
+          <span class="module-big">3</span>
+          <span class="module-caption">Distinct ethical issues traced from an initial assumption to a
+          revised understanding, each closed with a proposed fix a leader could implement.</span>
+        </div>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Tools and technologies used</span>
+        <p>Secondary-source research (Reuters, Business Insider), critical incident analysis, Claude (Anthropic)
+        for source gathering and verification.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Value proposition</span>
+        <p>This is the ethical-reasoning counterpart to the technical work elsewhere in this portfolio: before
+        trusting any model's output, a leader has to understand how bias enters a system in the first place,
+        and why a patched symptom isn't the same as a fixed cause.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Unique value</span>
+        <p>Most write-ups on this incident stop at "the training data was biased." This analysis separates that
+        from two other issues that usually get collapsed into it: the secrecy applicants were kept in, and the
+        false confidence that comes from patching only the bias you already found. Each is treated as a
+        distinct failure mode with its own fix, not restated as the same problem three times.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">Relevance</span>
+        <p>Directly relevant to AI/ML leadership: recognizing that a corrected model and a fair model are not
+        automatically the same thing is what separates a leader who audits a system once before launch from one
+        who treats fairness as a standing requirement for as long as the model stays in use.</p>
+      </div>
+
+      <div class="tile">
+        <span class="tile-label">References</span>
+        <p><a class="btn" href="assets/Voruganti_Praneeth_Assignment_6.2_AI_Ethics.docx" download>Download full case study (.docx)</a></p>
+        <p>Dastin, J. (2018, October 10). Amazon scraps secret AI recruiting tool that showed bias against
+        women. <em>Reuters.</em> https://www.reuters.com/article/us-amazon-com-jobs-automation-insight/amazon-scraps-secret-ai-recruiting-tool-that-showed-bias-against-women-idUSKCN1MK08G</p>
+        <p>Hamilton, I. A. (2018, October 10). Amazon built an AI tool to hire people but had to shut it down
+        because it was discriminating against women. <em>Business Insider.</em></p>
+        <p class="disclosure">Claude (Anthropic, Sonnet 4.6) was used to help gather and verify initial
+        information about the incident; all analysis, thought process, and reflections are the author's own.</p>
       </div>
 
     </article>

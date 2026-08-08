@@ -20,18 +20,36 @@ document.addEventListener('DOMContentLoaded', function () {
 
 document.addEventListener('DOMContentLoaded', function () {
   var tabs = document.querySelectorAll('.artifact-tab');
+  var indexCards = document.querySelectorAll('.artifact-index-card');
   var panels = document.querySelectorAll('[data-panel]');
+
+  function activateTab(target, scrollToPanel) {
+    tabs.forEach(function (t) {
+      t.classList.toggle('active', t.getAttribute('data-tab') === target);
+    });
+    indexCards.forEach(function (c) {
+      c.classList.toggle('active', c.getAttribute('data-tab') === target);
+    });
+    panels.forEach(function (panel) {
+      panel.hidden = panel.getAttribute('data-panel') !== target;
+    });
+    if (scrollToPanel) {
+      var activePanel = document.querySelector('[data-panel="' + target + '"]');
+      if (activePanel) {
+        activePanel.scrollIntoView({ behavior: 'smooth', block: 'start' });
+      }
+    }
+  }
 
   tabs.forEach(function (tab) {
     tab.addEventListener('click', function () {
-      var target = tab.getAttribute('data-tab');
+      activateTab(tab.getAttribute('data-tab'), false);
+    });
+  });
 
-      tabs.forEach(function (t) { t.classList.remove('active'); });
-      tab.classList.add('active');
-
-      panels.forEach(function (panel) {
-        panel.hidden = panel.getAttribute('data-panel') !== target;
-      });
+  indexCards.forEach(function (card) {
+    card.addEventListener('click', function () {
+      activateTab(card.getAttribute('data-tab'), true);
     });
   });
 });
